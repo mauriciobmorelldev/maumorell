@@ -10,8 +10,39 @@ export function Motion() {
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.hero-line > span', {yPercent: 110, rotate: 3, duration: 1.15, stagger: .14, ease: 'power4.out'});
-      gsap.from('.hero-meta, .hero-description, .hero-actions', {opacity: 0, y: 20, duration: .8, delay: .45, stagger: .12});
+      const story = document.querySelector<HTMLElement>('.studio-story');
+      if (story) {
+        let route: SVGPathElement | null = null;
+        let tip: SVGCircleElement | null = null;
+        let length = 0;
+        let height = 2300;
+        let points: Array<{distance:number; y:number}> = [];
+        const measure = () => {
+          const svg = story.querySelector<SVGSVGElement>(innerWidth <= 800 ? '.story-path-mobile' : '.story-path-desktop');
+          route = svg?.querySelector('.story-draw-line') ?? null;
+          tip = svg?.querySelector('.story-line-tip') ?? null;
+          if (!route || !svg) return;
+          length = route.getTotalLength(); height = svg.viewBox.baseVal.height;
+          points = Array.from({length: 900}, (_, i) => {const distance = i / 899 * length; return {distance, y: route!.getPointAtLength(distance).y};});
+          gsap.set(route, {strokeDasharray: length});
+        };
+        const draw = () => {
+          if (!route || !tip) return;
+          const y = (innerHeight * .65 - story.getBoundingClientRect().top) / story.clientHeight * height;
+          let distance = 0;
+          for (const point of points) {if (point.y > y) break; distance = point.distance;}
+          const point = route.getPointAtLength(distance);
+          route.style.strokeDashoffset = String(length - distance);
+          tip.setAttribute('cx', String(point.x)); tip.setAttribute('cy', String(point.y));
+          tip.style.opacity = y > 0 ? '1' : '0';
+        };
+        measure(); draw();
+        ScrollTrigger.create({trigger: story, start: 'top bottom', end: 'bottom top', onUpdate: draw, onRefresh: () => {measure(); draw();}});
+        gsap.utils.toArray<HTMLElement>('.clean-step').forEach(step => {
+          gsap.from(step.querySelector('.clean-step-copy'), {opacity: 0, y: 15, duration: .5, scrollTrigger: {trigger: step, start: 'top 78%', toggleActions:'play none none reverse'}});
+          gsap.from(step.querySelector('.clean-step-art'), {scale: .85, opacity: 0, duration: .55, scrollTrigger: {trigger: step, start: 'top 80%', toggleActions:'play none none reverse'}});
+        });
+      }
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]:not(.service-row)').forEach((element) => {
         gsap.from(element, {y: 48, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: element, start: 'top 93%', once: true}});
@@ -44,7 +75,6 @@ export function Motion() {
         }
       });
 
-      gsap.to('.ticker-track', {xPercent: -50, duration: 28, repeat: -1, ease: 'none'});
       gsap.to('.progress', {scaleX: 1, ease: 'none', scrollTrigger: {start: 0, end: 'max', scrub: true}});
     });
 

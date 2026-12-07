@@ -11,10 +11,10 @@ export const projectsEn = [
 ];
 
 export const servicesEn = [
- { title: 'Custom websites and platforms', text: 'Turn your idea or a business full of disconnected tools into a clear website built to grow.', tags: 'WEBSITES / PLATFORMS / REAL ESTATE', items: ['Real estate websites and platforms', 'Simple management dashboards', 'Integrations and automation'] },
- { title: 'Online stores that support your business', text: 'A store should be easy for customers to buy from and easy for your team to manage.', tags: 'ONLINE STORES / CATALOGS / SALES', items: ['Stores and shopping experiences', 'Catalogs and integrations', 'Improvements to existing platforms'] },
- { title: 'A fast website people can find', text: 'Improve speed, content and Google visibility so your website keeps creating new opportunities.', tags: 'SPEED / GOOGLE / GROWTH', items: ['Reviews with clear priorities', 'Content and search indexing', 'Ongoing improvements and support'] },
- { title: 'Portfolios for artists and agencies', text: 'A digital home for presenting your identity, experience and professional media without relying only on social platforms.', tags: 'ARTISTS / DANCE / REPRESENTATION', items: ['Bilingual portfolio and visual direction', 'Photography, video, press and credits', 'SEO and booking contact paths'] },
+ { title: 'Custom websites and platforms', text: 'Explain your offer and make the next step easy for your customers.', tags: 'WEBSITES / PLATFORMS / REAL ESTATE', items: ['Real estate websites and platforms', 'Simple management dashboards', 'Integrations and automation'] },
+ { title: 'Online stores', text: 'Well-presented products and a clear shopping journey.', tags: 'ONLINE STORES / CATALOGS / SALES', items: ['Stores and shopping experiences', 'Catalogs and integrations', 'Improvements to existing platforms'] },
+ { title: 'Google visibility', text: 'Content and structure that help Google understand your offer.', tags: 'SPEED / GOOGLE / GROWTH', items: ['Reviews with clear priorities', 'Content and search indexing', 'Ongoing improvements and support'] },
+ { title: 'Portfolios for artists and agencies', text: 'Your experience and media, ready to share with an agency or producer.', tags: 'ARTISTS / DANCE / REPRESENTATION', items: ['Bilingual portfolio and visual direction', 'Photography, video, press and credits', 'SEO and booking contact paths'] },
 ];
 
 export const faqsEn = [

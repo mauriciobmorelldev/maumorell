@@ -1,0 +1,6 @@
+import {projects,siteUrl,profile,instagramUrl} from '@/lib/content';
+export function HomeSeo({locale='es'}:{locale?:'es'|'en'}){
+  const en=locale==='en';const url=siteUrl+(en?'/en':'/');
+  const data={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':siteUrl+'/#website',url:siteUrl,name:'Maumorell',inLanguage:['es-AR','en']},{'@type':'Person','@id':siteUrl+'/#mauricio',name:'Mauricio Morell',alternateName:'Maumorell',url:siteUrl,jobTitle:en?'Web designer and developer':'Diseñador y desarrollador web',sameAs:[instagramUrl],telephone:'+'+profile.whatsapp},{'@type':'Service','@id':siteUrl+'/#web-design',name:en?'Website design and development':'Diseño y desarrollo de páginas web',url,provider:{'@id':siteUrl+'/#mauricio'},description:en?'Custom websites, online stores and artist portfolios.':'Páginas web a medida, tiendas online, webs inmobiliarias y portfolios para artistas.'},{'@type':'ItemList',name:en?'Selected web projects':'Proyectos de diseño y desarrollo web',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:`${siteUrl}${en?'/en/projects':'/proyectos'}/${p.slug}`}))}]};
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>;
+}

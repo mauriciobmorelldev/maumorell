@@ -1,5 +1,8 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
 import type { Metadata } from 'next';
 
 
@@ -10,7 +13,8 @@ export const metadata: Metadata = {
  metadataBase: new URL(siteUrl || 'http://localhost:3000'),
  ...(siteUrl ? {alternates: {canonical: siteUrl,languages:{'es-AR':siteUrl,'en':`${siteUrl}/en`}}} : {}),
  title: { default: 'Diseño de páginas web y tiendas online | Maumorell', template: '%s | Maumorell' },
- description: 'Diseño y desarrollo de páginas web, tiendas online, portfolios para artistas y webs inmobiliarias. Proyectos a medida con atención directa por WhatsApp.',
+ description: 'Páginas web, tiendas online y portfolios que explican tu propuesta y facilitan las consultas. Diseño a medida en Argentina, trato directo y proyectos reales.',
+ verification: {google: 'AvCf5KL-HHWVZaLsCjIR61_bTgvWEfMNWwqJ5OY2nPs'},
  keywords: ['diseño de páginas web','desarrollo web Argentina','crear página web','tiendas online','web para inmobiliarias','portfolio para artistas','páginas web profesionales','posicionamiento en Google'],
  authors: [{name:'Maumorell',url:siteUrl||undefined}],
  creator: 'Maumorell',

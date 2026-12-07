@@ -1,0 +1,7 @@
+import {ArrowUpRight} from 'lucide-react';
+import {contactUrl,contactUrlEn} from '@/lib/content';
+export function StudioValue({locale='es'}:{locale?:'es'|'en'}){
+  const en=locale==='en';
+  const values=en?[['Direct communication','You speak with the person designing and building your website. Fewer handoffs, clearer decisions.'],['A clear plan','Scope, deliverables and estimated timing agreed before work begins.'],['Work you can explore','Real estate platforms, stores and artist portfolios. See the projects and decide for yourself.']]:[['Trato directo','Hablás con quien diseña y construye tu web. Menos intermediarios, decisiones más claras.'],['Un plan claro','Alcance, entregables y tiempos estimados acordados antes de empezar.'],['Trabajo que podés ver','Webs inmobiliarias, tiendas y portfolios publicados. Explorá los proyectos y elegí con información.']];
+  return <section className="studio-value section"><div className="section-heading"><h2>{en?'Your website.':'Tu web.'}<br/><em>{en?'With someone who gets involved.':'Con alguien que se involucra.'}</em></h2></div><div className="studio-value-grid">{values.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><a className="text-link" href={en?contactUrlEn:contactUrl} target="_blank" rel="noopener noreferrer">{en?'Let’s work out what your business needs':'Veamos qué necesita tu negocio'}<ArrowUpRight size={17}/></a></section>;
+}

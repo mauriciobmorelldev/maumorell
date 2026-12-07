@@ -1,3 +1,17 @@
-import type { MetadataRoute } from 'next';
+import type {MetadataRoute} from 'next';
 import {projects,siteUrl} from '@/lib/content';
-export default function sitemap():MetadataRoute.Sitemap{return siteUrl?[{url:siteUrl,changeFrequency:'monthly',priority:1,alternates:{languages:{'es-AR':siteUrl,en:`${siteUrl}/en`}}},{url:`${siteUrl}/en`,changeFrequency:'monthly',priority:1,alternates:{languages:{'es-AR':siteUrl,en:`${siteUrl}/en`}}},{url:`${siteUrl}/portfolio-para-artistas`,changeFrequency:'monthly',priority:.9,alternates:{languages:{'es-AR':`${siteUrl}/portfolio-para-artistas`,en:`${siteUrl}/en/portfolio-for-artists`}}},{url:`${siteUrl}/en/portfolio-for-artists`,changeFrequency:'monthly',priority:.9,alternates:{languages:{'es-AR':`${siteUrl}/portfolio-para-artistas`,en:`${siteUrl}/en/portfolio-for-artists`}}},{url:`${siteUrl}/privacidad`,changeFrequency:'yearly',priority:.2,alternates:{languages:{'es-AR':`${siteUrl}/privacidad`,en:`${siteUrl}/en/privacy`}}},{url:`${siteUrl}/en/privacy`,changeFrequency:'yearly',priority:.2,alternates:{languages:{'es-AR':`${siteUrl}/privacidad`,en:`${siteUrl}/en/privacy`}}},...projects.flatMap(p=>[{url:`${siteUrl}/proyectos/${p.slug}`,changeFrequency:'monthly' as const,priority:.8,alternates:{languages:{'es-AR':`${siteUrl}/proyectos/${p.slug}`,en:`${siteUrl}/en/projects/${p.slug}`}}},{url:`${siteUrl}/en/projects/${p.slug}`,changeFrequency:'monthly' as const,priority:.8,alternates:{languages:{'es-AR':`${siteUrl}/proyectos/${p.slug}`,en:`${siteUrl}/en/projects/${p.slug}`}}}])]:[];}
+import {servicePages} from '@/lib/service-pages';
+export default function sitemap():MetadataRoute.Sitemap {
+  const pairs=[
+    ['', '/en'],
+    ['/portfolio-para-artistas','/en/portfolio-for-artists'],
+    ['/privacidad','/en/privacy'],
+    ...servicePages.map(s=>[`/servicios/${s.slug}`,`/en/services/${s.enSlug}`]),
+    ...projects.map(p=>[`/proyectos/${p.slug}`,`/en/projects/${p.slug}`]),
+  ];
+  return pairs.flatMap(([es,en])=>[es,en].map(path=>({
+    url:siteUrl+path,
+    changeFrequency:path.includes('privaci')?'yearly' as const:'monthly' as const,
+    alternates:{languages:{'es-AR':siteUrl+es,en:siteUrl+en,'x-default':siteUrl+es}},
+  })));
+}
