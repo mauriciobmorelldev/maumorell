@@ -4,7 +4,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/geist-mono';
 import type { Metadata } from 'next';
-
+import { Analytics } from '@vercel/analytics/next';
 
 import './globals.css';
 import { siteUrl } from '@/lib/content';
@@ -24,4 +24,4 @@ export const metadata: Metadata = {
  openGraph: {type: 'website', locale: 'es_AR', siteName: 'Maumorell', ...(siteUrl?{url:siteUrl}:{}), title: 'Diseño de páginas web y tiendas online | Maumorell', description: 'Páginas web, tiendas online, portfolios para artistas y plataformas inmobiliarias diseñadas alrededor de cada negocio.'},
  twitter: {card: 'summary_large_image',title:'Diseño de páginas web y tiendas online | Maumorell',description:'Páginas web profesionales, tiendas online y portfolios a medida.'},
 };
-export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) { return <html lang="es-AR"><body><SiteLanguageShell/>{children}</body></html>; }
+export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) { return <html lang="es-AR"><body><SiteLanguageShell/>{children}<Analytics /></body></html>; }
